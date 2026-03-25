@@ -23,7 +23,6 @@ class Program
         Console.WriteLine("---------------------------------");
         Console.WriteLine($"Posição inicial: {posicaoX} {posicaoY} {orientacao}");
 
-        // algoritmo
         for (int contador = 0; contador < comandoCompleto.Length; contador++)
         {
             char comandoAtual = comandoCompleto[contador];
@@ -41,6 +40,13 @@ class Program
                 else if (orientacao == 'L') orientacao = 'S';
                 else if (orientacao == 'S') orientacao = 'O';
                 else if (orientacao == 'O') orientacao = 'N';
+            }
+            else if (comandoAtual == 'M')
+            {
+                if (orientacao == 'N') posicaoY++;
+                else if (orientacao == 'S') posicaoY--;
+                else if (orientacao == 'O') posicaoX--;
+                else if (orientacao == 'L') posicaoX++;
             }
         }
 
