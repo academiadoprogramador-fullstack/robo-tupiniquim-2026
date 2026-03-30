@@ -15,6 +15,8 @@ static class Robo
 
     public static void ExecutarComando(string comandoCompleto)
     {
+        Console.WriteLine($"Posição inicial: {posicaoX} {posicaoY} {orientacao}");
+
         for (int contador = 0; contador < comandoCompleto.Length; contador++)
         {
             char comandoAtual = comandoCompleto[contador];
@@ -28,6 +30,8 @@ static class Robo
             else if (comandoAtual == 'M')
                 Avancar();
         }
+
+        Console.WriteLine($"Posição final: {posicaoX} {posicaoY} {orientacao}");
     }
 
     public static void Avancar()

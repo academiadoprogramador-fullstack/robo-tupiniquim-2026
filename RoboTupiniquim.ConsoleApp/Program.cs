@@ -1,19 +1,39 @@
-﻿namespace RoboTupiniquim.ConsoleApp;
+﻿using System.Runtime.InteropServices;
+
+namespace RoboTupiniquim.ConsoleApp;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Robo.Configurar(1, 2, 'N');
+        while (true)
+        {
+            ExibirTitulo();
 
+            Robo.Configurar(1, 2, 'N');
+            Robo.ExecutarComando("EMEMEMEMM");
+
+            if (!JogadorDesejaContinuar())
+                break;
+        }
+    }
+
+    static void ExibirTitulo()
+    {
+        Console.Clear();
         Console.WriteLine("---------------------------------");
         Console.WriteLine("Robô Tupiniquim");
         Console.WriteLine("---------------------------------");
-        Console.WriteLine($"Posição inicial: {Robo.posicaoX} {Robo.posicaoY} {Robo.orientacao}");
+    }
 
-        Robo.ExecutarComando("EMEMEMEMM");
+    static bool JogadorDesejaContinuar()
+    {
+        Console.WriteLine("---------------------------------");
+        Console.Write("Deseja continuar? (s/N): ");
 
-        Console.WriteLine($"Posição final: {Robo.posicaoX} {Robo.posicaoY} {Robo.orientacao}");
-        Console.ReadLine();
+        if (Console.ReadLine()?.ToUpper() != "S")
+            return false;
+
+        return true;
     }
 }
